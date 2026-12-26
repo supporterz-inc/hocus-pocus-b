@@ -15,6 +15,11 @@ describe('Create Knowledge', () => {
     expect(knowledge.authorId).toBe(authorId);
     expect(knowledge.createdAt).toEqual(knowledge.updatedAt);
   });
+
+  it('空白の本文では Knowledge を作成できない', () => {
+    expect(() => Knowledge.create('', 'test-author')).toThrow();
+    expect(() => Knowledge.create('   ', 'test-author')).toThrow();
+  });
 });
 
 describe('Update Knowledge', () => {
@@ -33,5 +38,12 @@ describe('Update Knowledge', () => {
     expect(updated.authorId).toBe(original.authorId);
     expect(updated.createdAt).toEqual(original.createdAt);
     expect(updated.updatedAt).toBeGreaterThan(original.updatedAt);
+  });
+
+  it('空白の本文では Knowledge を更新できない', () => {
+    const original = Knowledge.create('This is an original content', 'test-author');
+
+    expect(() => Knowledge.update(original, '')).toThrow();
+    expect(() => Knowledge.update(original, '   ')).toThrow();
   });
 });

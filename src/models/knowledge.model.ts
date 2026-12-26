@@ -22,8 +22,6 @@ export interface Knowledge {
 
   /**
    * ナレッジの本文 (Markdown)
-   *
-   * @todo (学生向け) 空白の場合は不正な Knowledge とみなす
    */
   readonly content: string;
 
@@ -46,6 +44,8 @@ export interface Knowledge {
  * @returns 新規作成されたナレッジ
  */
 function create(content: Knowledge['content'], authorId: Knowledge['authorId']): Knowledge {
+  assertValidContent(content);
+
   const now = Math.floor(Date.now() / 1000);
 
   return {
@@ -66,11 +66,19 @@ function create(content: Knowledge['content'], authorId: Knowledge['authorId']):
  * @returns 更新されたナレッジ
  */
 function update(self: Knowledge, content: Knowledge['content']): Knowledge {
+  assertValidContent(content);
+
   return {
     ...self,
     content,
     updatedAt: Math.floor(Date.now() / 1000),
   };
+}
+
+function assertValidContent(content: Knowledge['content']): void {
+  if (content.trim() === '') {
+    throw new Error('ナレッジの本文は空白にできません');
+  }
 }
 
 export const Knowledge = {

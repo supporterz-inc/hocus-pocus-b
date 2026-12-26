@@ -12,6 +12,11 @@ export function KnowledgeListFeature({ userName, knowledges }: Props) {
       <p>
         こんにちは <span class="text-blue-500 font-bold">{userName}</span> さん
       </p>
+      <p>
+        <a class="text-blue-500" href="/new">
+          ナレッジを作成する
+        </a>
+      </p>
       {knowledges.length ? (
         <ul>
           {knowledges.map((knowledge) => (
