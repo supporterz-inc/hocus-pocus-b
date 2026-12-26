@@ -21,7 +21,12 @@ export function KnowledgeListFeature({ userName, knowledges }: Props) {
         <ul>
           {knowledges.map((knowledge) => (
             <li class="wrap-anywhere" key={knowledge.knowledgeId}>
-              {knowledge.title?.trim() || '無題'}
+              <a
+                class="block py-2xs text-blue-500 underline underline-offset-4"
+                href={`/knowledges/${encodeURIComponent(knowledge.knowledgeId)}`}
+              >
+                {knowledge.title?.trim() || '無題'}
+              </a>
             </li>
           ))}
         </ul>
