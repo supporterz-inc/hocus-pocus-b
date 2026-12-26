@@ -31,6 +31,14 @@ router.get('/new', (ctx) => ctx.html(getNewKnowledgeController()));
 
 router.post('/new', async (ctx) => {
   const body = await ctx.req.parseBody();
+
+  const rawTitle = body['title'];
+  const title = typeof rawTitle === 'string' ? rawTitle : '';
+
+  if (title.trim() === '') {
+    return ctx.html(getNewKnowledgeController('ナレッジのタイトルは空白にできません'));
+  }
+
   const rawContent = body['content'];
   const content = typeof rawContent === 'string' ? rawContent : '';
 
@@ -38,7 +46,7 @@ router.post('/new', async (ctx) => {
     return ctx.html(getNewKnowledgeController('ナレッジの本文は空白にできません'));
   }
 
-  await createKnowledgeController(content, ctx.get('userId'));
+  await createKnowledgeController(title, content, ctx.get('userId'));
 
   return ctx.redirect('/');
 });

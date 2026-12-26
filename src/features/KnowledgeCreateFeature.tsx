@@ -17,6 +17,10 @@ export function KnowledgeCreateFeature({ error }: Props) {
       {error == null ? null : <p class="text-red-500">{error}</p>}
       <form action="/new" method="post">
         <label class="block" for="content">
+          タイトル
+        </label>
+        <input class="mt-2xs w-full border border-gray-300 p-2xs" id="title" name="title" type="text" />
+        <label class="block" for="content">
           本文
         </label>
         <textarea class="mt-2xs w-full border border-gray-300 p-2xs" id="content" name="content" rows={12} />

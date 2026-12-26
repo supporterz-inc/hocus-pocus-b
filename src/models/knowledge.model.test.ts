@@ -7,18 +7,20 @@ afterEach(() => {
 
 describe('Create Knowledge', () => {
   it('Knowledge が作成できる', () => {
+    const title = 'Test Title';
     const content = 'This is a test content.';
     const authorId = 'test-author';
-    const knowledge = Knowledge.create(content, authorId);
+    const knowledge = Knowledge.create(title, content, authorId);
 
+    expect(knowledge.title).toBe(title);
     expect(knowledge.content).toBe(content);
     expect(knowledge.authorId).toBe(authorId);
     expect(knowledge.createdAt).toEqual(knowledge.updatedAt);
   });
 
   it('空白の本文では Knowledge を作成できない', () => {
-    expect(() => Knowledge.create('', 'test-author')).toThrow();
-    expect(() => Knowledge.create('   ', 'test-author')).toThrow();
+    expect(() => Knowledge.create('Test Title', '', 'test-author')).toThrow();
+    expect(() => Knowledge.create('Test Title', '   ', 'test-author')).toThrow();
   });
 });
 
@@ -26,7 +28,7 @@ describe('Update Knowledge', () => {
   it('Knowledge が更新できる', () => {
     vi.useFakeTimers();
 
-    const original = Knowledge.create('This is an original content', 'test-author');
+    const original = Knowledge.create('Test Title', 'This is an original content', 'test-author');
     const content = 'This is an updated content.';
 
     vi.advanceTimersByTime(10000);
@@ -41,7 +43,7 @@ describe('Update Knowledge', () => {
   });
 
   it('空白の本文では Knowledge を更新できない', () => {
-    const original = Knowledge.create('This is an original content', 'test-author');
+    const original = Knowledge.create('Test Title', 'This is an original content', 'test-author');
 
     expect(() => Knowledge.update(original, '')).toThrow();
     expect(() => Knowledge.update(original, '   ')).toThrow();

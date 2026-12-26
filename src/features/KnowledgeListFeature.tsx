@@ -20,7 +20,9 @@ export function KnowledgeListFeature({ userName, knowledges }: Props) {
       {knowledges.length ? (
         <ul>
           {knowledges.map((knowledge) => (
-            <li key={knowledge.knowledgeId}>{knowledge.knowledgeId}</li>
+            <li class="wrap-anywhere" key={knowledge.knowledgeId}>
+              {knowledge.title?.trim() || '無題'}
+            </li>
           ))}
         </ul>
       ) : (

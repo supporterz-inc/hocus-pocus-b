@@ -23,6 +23,11 @@ export interface Knowledge {
   /**
    * ナレッジの本文 (Markdown)
    */
+  readonly title?: string;
+
+  /**
+   * ナレッジの本文 (Markdown)
+   */
   readonly content: string;
 
   /**
@@ -43,7 +48,7 @@ export interface Knowledge {
  * @param authorId ナレッジの作成者の ID
  * @returns 新規作成されたナレッジ
  */
-function create(content: Knowledge['content'], authorId: Knowledge['authorId']): Knowledge {
+function create(title: string, content: Knowledge['content'], authorId: Knowledge['authorId']): Knowledge {
   assertValidContent(content);
 
   const now = Math.floor(Date.now() / 1000);
@@ -51,6 +56,7 @@ function create(content: Knowledge['content'], authorId: Knowledge['authorId']):
   return {
     __tag: 'Knowledge',
     knowledgeId: randomUUID(),
+    title,
     content,
     authorId,
     createdAt: now,
