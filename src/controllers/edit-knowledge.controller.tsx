@@ -1,16 +1,7 @@
 import { KnowledgeEditFeature } from '../features/KnowledgeEditFeature.js';
 import { Knowledge } from '../models/knowledge.model.js';
 import { KnowledgeRepository } from '../models/knowledge.repository.js';
-
-async function getEditableKnowledge(id: string, userId: string) {
-  const knowledge = await KnowledgeRepository.getByKnowledgeId(id);
-
-  if (!knowledge) return null;
-
-  if (knowledge.authorId !== userId) return null;
-
-  return knowledge;
-}
+import { getEditableKnowledge } from './util.controller.js';
 
 export async function getEditKnowledgeController(id: string, userId: string) {
   const knowledge = await getEditableKnowledge(id, userId);

@@ -89,14 +89,6 @@ router.post('/knowledges/:id/edit', async (ctx) => {
   return ctx.redirect(`/knowledges/${encodeURIComponent(id)}`, 303);
 });
 
-router.get('/knowledges/:id/edit', async (ctx) => {
-  const page = await getEditKnowledgeController(ctx.req.param('id'), ctx.get('userId'));
-
-  if (page === null) return ctx.notFound();
-
-  return ctx.html(page);
-});
-
 router.post('/knowledges/:id/delete', async (ctx) => {
   // 本人確認して削除する
   const deleted = await deleteKnowledgeController(ctx.req.param('id'), ctx.get('userId'));
