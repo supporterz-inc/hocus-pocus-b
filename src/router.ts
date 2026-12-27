@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { createKnowledgeController } from './controllers/create-knowledge.controller.js';
+import { deleteKnowledgeController } from './controllers/delete-knowledge.controller.js';
 import { getEditKnowledgeController, updateKnowledgeController } from './controllers/edit-knowledge.controller.js';
 import { getAllKnowledgesController } from './controllers/get-all-knowledges.controller.js';
 import { getKnowledgeController } from './controllers/get-knowledge.controller.js';
@@ -86,4 +87,15 @@ router.post('/knowledges/:id/edit', async (ctx) => {
   }
 
   return ctx.redirect(`/knowledges/${encodeURIComponent(id)}`, 303);
+});
+
+router.post('/knowledges/:id/delete', async (ctx) => {
+  // 本人確認して削除する
+  const deleted = await deleteKnowledgeController(ctx.req.param('id'), ctx.get('userId'));
+
+  // 記事がない、または他人の記事
+  if (!deleted) return ctx.notFound();
+
+  // 一覧表示に戻る
+  return ctx.redirect('/', 303);
 });
