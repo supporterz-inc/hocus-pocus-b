@@ -12,10 +12,22 @@ export function KnowledgeListFeature({ userName, knowledges }: Props) {
       <p>
         こんにちは <span class="text-blue-500 font-bold">{userName}</span> さん
       </p>
+      <p>
+        <a class="text-blue-500" href="/new">
+          ナレッジを作成する
+        </a>
+      </p>
       {knowledges.length ? (
         <ul>
           {knowledges.map((knowledge) => (
-            <li key={knowledge.knowledgeId}>{knowledge.knowledgeId}</li>
+            <li class="wrap-anywhere" key={knowledge.knowledgeId}>
+              <a
+                class="block py-2xs text-blue-500 underline underline-offset-4"
+                href={`/knowledges/${encodeURIComponent(knowledge.knowledgeId)}`}
+              >
+                {knowledge.title?.trim() || '無題'}
+              </a>
+            </li>
           ))}
         </ul>
       ) : (

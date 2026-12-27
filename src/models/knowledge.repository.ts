@@ -1,4 +1,4 @@
-import { glob, readFile } from 'node:fs/promises';
+import { glob, readFile, writeFile } from 'node:fs/promises';
 
 import type { Knowledge } from './knowledge.model.js';
 
@@ -10,17 +10,25 @@ async function getAll(): Promise<Knowledge[]> {
   return knowledges;
 }
 
+async function upsert(knowledge: Knowledge): Promise<void> {
+  await writeFile(`./storage/${knowledge.knowledgeId}.json`, JSON.stringify(knowledge));
+}
+
+async function getByKnowledgeId(id: string): Promise<Knowledge | undefined> {
+  const knowledges = await getAll();
+
+  return knowledges.find((knowledge) => knowledge.knowledgeId === id);
+}
+
 export const KnowledgeRepository = {
-  // biome-ignore lint/suspicious/noExplicitAny: TODO: (学生向け) 実装する
-  getByKnowledgeId: (_: string): Promise<Knowledge> => undefined as any,
+  getByKnowledgeId,
 
   // biome-ignore lint/suspicious/noExplicitAny: TODO: (学生向け) 実装する
   getByAuthorId: (_: string): Promise<Knowledge[]> => undefined as any,
 
   getAll,
 
-  // biome-ignore lint/suspicious/noExplicitAny: TODO: (学生向け) 実装する
-  upsert: (_: Knowledge): Promise<void> => undefined as any,
+  upsert,
 
   // biome-ignore lint/suspicious/noExplicitAny: TODO: (学生向け) 実装する
   deleteByKnowledgeId: (_: string): Promise<void> => undefined as any,
