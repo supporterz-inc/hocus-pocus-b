@@ -13,10 +13,7 @@ async function getAll(): Promise<Knowledge[]> {
 async function upsert(knowledge: Knowledge): Promise<void> {
   await mkdir('./storage', { recursive: true });
 
-  await writeFile(
-    `./storage/${knowledge.knowledgeId}.json`,
-    JSON.stringify(knowledge)
-  );
+  await writeFile(`./storage/${knowledge.knowledgeId}.json`, JSON.stringify(knowledge));
 }
 
 async function getByKnowledgeId(id: string): Promise<Knowledge | undefined> {
