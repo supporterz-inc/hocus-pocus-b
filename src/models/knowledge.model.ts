@@ -21,9 +21,9 @@ export interface Knowledge {
   readonly authorId: string;
 
   /**
-   * ナレッジの本文 (Markdown)
+   * ナレッジのタイトル (Markdown)
    */
-  readonly title?: string;
+  readonly title: string;
 
   /**
    * ナレッジの本文 (Markdown)
@@ -50,6 +50,7 @@ export interface Knowledge {
  */
 function create(title: string, content: Knowledge['content'], authorId: Knowledge['authorId']): Knowledge {
   assertValidContent(content);
+  assertValidTitle(title);
 
   const now = Math.floor(Date.now() / 1000);
 
@@ -84,6 +85,11 @@ function update(self: Knowledge, content: Knowledge['content']): Knowledge {
 function assertValidContent(content: Knowledge['content']): void {
   if (content.trim() === '') {
     throw new Error('ナレッジの本文は空白にできません');
+  }
+}
+function assertValidTitle(title: Knowledge['title']): void {
+  if (title.trim() === '') {
+    throw new Error('タイトルの本文は空白にできません');
   }
 }
 

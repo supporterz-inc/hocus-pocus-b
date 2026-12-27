@@ -16,7 +16,7 @@ export function KnowledgeCreateFeature({ error }: Props) {
       <p class="text-gray-600">Markdown 形式で本文を記述できます</p>
       {error == null ? null : <p class="text-red-500">{error}</p>}
       <form action="/new" method="post">
-        <label class="block" for="content">
+        <label class="block" for="title">
           タイトル
         </label>
         <input class="mt-2xs w-full border border-gray-300 p-2xs" id="title" name="title" type="text" />
