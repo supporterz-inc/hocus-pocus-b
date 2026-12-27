@@ -1,4 +1,4 @@
-import { glob, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { glob, mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 
 import type { Knowledge } from './knowledge.model.js';
 
@@ -22,6 +22,10 @@ async function getByKnowledgeId(id: string): Promise<Knowledge | undefined> {
   return knowledges.find((knowledge) => knowledge.knowledgeId === id);
 }
 
+async function deleteByKnowledgeId(id: string): Promise<void> {
+  await unlink(`./storage/${id}.json`);
+}
+
 export const KnowledgeRepository = {
   getByKnowledgeId,
 
@@ -32,6 +36,5 @@ export const KnowledgeRepository = {
 
   upsert,
 
-  // biome-ignore lint/suspicious/noExplicitAny: TODO: (学生向け) 実装する
-  deleteByKnowledgeId: (_: string): Promise<void> => undefined as any,
+  deleteByKnowledgeId,
 };
