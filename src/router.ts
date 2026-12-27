@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { createKnowledgeController } from './controllers/create-knowledge.controller.js';
+import { getEditKnowledgeController, updateKnowledgeController } from './controllers/edit-knowledge.controller.js';
 import { getAllKnowledgesController } from './controllers/get-all-knowledges.controller.js';
 import { getKnowledgeController } from './controllers/get-knowledge.controller.js';
 import { getNewKnowledgeController } from './controllers/get-new-knowledge.controller.js';
@@ -28,14 +29,6 @@ router.get('/', (ctx) => {
   return ctx.html(getAllKnowledgesController(userName));
 });
 
-router.get('/knowledges/:id', async (ctx) => {
-  const page = await getKnowledgeController(ctx.req.param('id'));
-
-  if (page === null) return ctx.notFound();
-
-  return ctx.html(page);
-});
-
 router.get('/new', (ctx) => ctx.html(getNewKnowledgeController()));
 
 router.post('/new', async (ctx) => {
@@ -58,4 +51,39 @@ router.post('/new', async (ctx) => {
   await createKnowledgeController(title, content, ctx.get('userId'));
 
   return ctx.redirect('/');
+});
+
+router.get('/knowledges/:id', async (ctx) => {
+  const page = await getKnowledgeController(ctx.req.param('id'), ctx.get('userId'));
+
+  if (page === null) return ctx.notFound();
+
+  return ctx.html(page);
+});
+
+router.get('/knowledges/:id/edit', async (ctx) => {
+  const page = await getEditKnowledgeController(ctx.req.param('id'), ctx.get('userId'));
+
+  if (page === null) return ctx.notFound();
+
+  return ctx.html(page);
+});
+
+router.post('/knowledges/:id/edit', async (ctx) => {
+  const id = ctx.req.param('id');
+  const body = await ctx.req.parseBody();
+
+  const title = typeof body['title'] === 'string' ? body['title'] : '';
+
+  const content = typeof body['content'] === 'string' ? body['content'] : '';
+
+  const result = await updateKnowledgeController(id, title, content, ctx.get('userId'));
+
+  if (result === null) return ctx.notFound();
+
+  if (result.status === 'invalid') {
+    return ctx.html(result.page, 400);
+  }
+
+  return ctx.redirect(`/knowledges/${encodeURIComponent(id)}`, 303);
 });

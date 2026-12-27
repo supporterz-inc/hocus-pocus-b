@@ -30,13 +30,15 @@ describe('Update Knowledge', () => {
 
     const original = Knowledge.create('Test Title', 'This is an original content', 'test-author');
     const content = 'This is an updated content.';
+    const title = 'New Title';
 
     vi.advanceTimersByTime(10000);
 
-    const updated = Knowledge.update(original, content);
+    const updated = Knowledge.update(original, title, content);
 
     expect(updated.knowledgeId).toBe(original.knowledgeId);
     expect(updated.content).toBe(content);
+    expect(updated.title).toBe(title);
     expect(updated.authorId).toBe(original.authorId);
     expect(updated.createdAt).toEqual(original.createdAt);
     expect(updated.updatedAt).toBeGreaterThan(original.updatedAt);
@@ -45,7 +47,10 @@ describe('Update Knowledge', () => {
   it('空白の本文では Knowledge を更新できない', () => {
     const original = Knowledge.create('Test Title', 'This is an original content', 'test-author');
 
-    expect(() => Knowledge.update(original, '')).toThrow();
-    expect(() => Knowledge.update(original, '   ')).toThrow();
+    expect(() => Knowledge.update(original, 'Test Title', '')).toThrow();
+    expect(() => Knowledge.update(original, 'Test Title', '   ')).toThrow();
+
+    expect(() => Knowledge.update(original, '', 'Test Content')).toThrow();
+    expect(() => Knowledge.update(original, '   ', 'Test Content')).toThrow();
   });
 });

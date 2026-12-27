@@ -9,7 +9,12 @@ const markdown = new MarkdownIt({
   html: false,
 });
 
-export function KnowledgeDetailFeature({ knowledge }: { knowledge: Knowledge }) {
+interface Props {
+  knowledge: Knowledge;
+  canEdit: boolean;
+}
+
+export function KnowledgeDetailFeature({ knowledge, canEdit }: Props) {
   const title = knowledge.title?.trim() || '無題';
 
   return (
@@ -17,7 +22,11 @@ export function KnowledgeDetailFeature({ knowledge }: { knowledge: Knowledge }) 
       <a class="text-blue-500" href="/">
         ← 一覧へ戻る
       </a>
-
+      {canEdit ? (
+        <a class="text-blue-500" href={`/knowledges/${encodeURIComponent(knowledge.knowledgeId)}/edit`}>
+          編集する
+        </a>
+      ) : null}
       <article>
         <h1 class="my-s wrap-anywhere text-2xl font-bold">{title}</h1>
 

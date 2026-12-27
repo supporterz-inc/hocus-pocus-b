@@ -67,16 +67,19 @@ function create(title: string, content: Knowledge['content'], authorId: Knowledg
 
 /**
  * ナレッジを更新する
- *
+ * @param title 新しいナレッジのタイトル
  * @param knowledge 更新対象のナレッジ
  * @param content 新しいナレッジの本文
  * @returns 更新されたナレッジ
  */
-function update(self: Knowledge, content: Knowledge['content']): Knowledge {
+
+function update(self: Knowledge, title: Knowledge['title'], content: Knowledge['content']): Knowledge {
+  assertValidTitle(title);
   assertValidContent(content);
 
   return {
     ...self,
+    title,
     content,
     updatedAt: Math.floor(Date.now() / 1000),
   };
