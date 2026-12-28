@@ -42,12 +42,19 @@ function getTodaysKnowledge(knowledges: Knowledge[]): Knowledge | undefined {
   return selected;
 }
 
+export function getGreeting(hour: number) {
+  if (hour >= 5 && hour < 11) return { text: 'おはようございます', color: 'bg-yellow-100' };
+  if (hour >= 11 && hour < 18) return { text: 'こんにちは', color: 'bg-blue-100' };
+  return { text: 'こんばんは', color: 'bg-gray-200' };
+}
+
 export async function getAllKnowledgesController(userName: string, userId: string) {
   const knowledges = await KnowledgeRepository.getAll();
   const count = knowledges.filter((k) => k.authorId === userId).length;
 
   return (
     <KnowledgeListFeature
+      greeting={getGreeting(new Date().getHours())}
       knowledge={getTodaysKnowledge(knowledges)}
       knowledges={knowledges}
       rank={getRank(count)}

@@ -7,13 +7,17 @@ interface Props {
   knowledges: Knowledge[];
   knowledge: Knowledge | undefined;
   rank: string;
+  greeting: {
+    text: string;
+    color: string;
+  };
 }
 
-export function KnowledgeListFeature({ userName, knowledges, knowledge, rank }: Props) {
+export function KnowledgeListFeature({ userName, knowledges, knowledge, rank, greeting }: Props) {
   return (
     <Layout title="ナレッジ一覧">
-      <p>
-        こんにちは <span class="text-blue-500 font-bold">{userName}</span> さん
+      <p class={`p-2xs ${greeting.color}`}>
+        {greeting.text} <span class="text-blue-500 font-bold">{userName}</span> さん
       </p>
       <p>称号：{rank}</p>
       <h2>
