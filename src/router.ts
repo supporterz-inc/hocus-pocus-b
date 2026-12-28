@@ -27,7 +27,7 @@ router.get('/', (ctx) => {
   console.log(`Signed-in : ${userName} (${userId})`);
 
   // MEMO: Controller は Context を直接受け取らず、必要な情報のみを引数に受け取る
-  return ctx.html(getAllKnowledgesController(userName));
+  return ctx.html(getAllKnowledgesController(userName, userId));
 });
 
 router.get('/new', (ctx) => ctx.html(getNewKnowledgeController()));

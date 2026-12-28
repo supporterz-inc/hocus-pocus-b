@@ -5,14 +5,16 @@ import { Layout } from './Layout.js';
 interface Props {
   userName: string;
   knowledges: Knowledge[];
+  rank: string;
 }
 
-export function KnowledgeListFeature({ userName, knowledges }: Props) {
+export function KnowledgeListFeature({ userName, knowledges, rank }: Props) {
   return (
     <Layout title="ナレッジ一覧">
       <p>
         こんにちは <span class="text-blue-500 font-bold">{userName}</span> さん
       </p>
+      <p>称号：{rank}</p>
       <p>
         <a class="text-blue-500" href="/new">
           ナレッジを作成する
