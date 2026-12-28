@@ -46,11 +46,11 @@ export function KnowledgeEditFeature({ knowledge, error }: Props) {
       </form>
       {/* delete */}
       <details class="mt-s">
-        <summary class="text-red-500">削除する</summary>
+        <summary class="text-red-500">消し去る</summary>
         <form action={`${detailUrl}/delete`} method="post">
           <p>この記事は元に戻せません。削除しますか？</p>
           <button class="bg-red-500 px-s py-2xs text-white" type="submit">
-            削除を実行
+            消失の呪文を唱える
           </button>
         </form>
       </details>

@@ -5,6 +5,7 @@ import { getEditKnowledgeController, updateKnowledgeController } from './control
 import { getAllKnowledgesController } from './controllers/get-all-knowledges.controller.js';
 import { getKnowledgeController } from './controllers/get-knowledge.controller.js';
 import { getNewKnowledgeController } from './controllers/get-new-knowledge.controller.js';
+import { getProfileController } from './controllers/get-profile-controller.js';
 
 export interface Variables {
   /**
@@ -24,10 +25,12 @@ router.get('/', (ctx) => {
   // MEMO: `ctx.get(keyof Variables)` によって、必要に応じて値を利用できる
   const userId = ctx.get('userId');
   const userName = ctx.get('userName');
+  const keyword = ctx.req.query('keyword') ?? '';
+
   console.log(`Signed-in : ${userName} (${userId})`);
 
   // MEMO: Controller は Context を直接受け取らず、必要な情報のみを引数に受け取る
-  return ctx.html(getAllKnowledgesController(userName));
+  return ctx.html(getAllKnowledgesController(userName, userId, keyword));
 });
 
 router.get('/new', (ctx) => ctx.html(getNewKnowledgeController()));
@@ -97,5 +100,12 @@ router.post('/knowledges/:id/delete', async (ctx) => {
   if (!deleted) return ctx.notFound();
 
   // 一覧表示に戻る
-  return ctx.redirect('/', 303);
+  return ctx.redirect('/?deleted=true', 303);
+});
+
+router.get('/profile', async (ctx) => {
+  const userId = ctx.get('userId');
+  const userName = ctx.get('userName');
+
+  return ctx.html(await getProfileController(userId, userName));
 });
