@@ -25,7 +25,7 @@ export function KnowledgeCreateFeature({ error }: Props) {
         </label>
         <textarea class="mt-2xs w-full border border-gray-300 p-2xs" id="content" name="content" rows={12} />
         <button class="mt-s bg-blue-500 px-s py-2xs text-white" type="submit">
-          作成する
+          詠唱する
         </button>
       </form>
     </Layout>

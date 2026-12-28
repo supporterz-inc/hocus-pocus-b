@@ -1,3 +1,4 @@
+import { raw } from 'hono/html';
 import type { Knowledge } from '../models/knowledge.model.js';
 import { Layout } from './Layout.js';
 
@@ -35,6 +36,17 @@ export function KnowledgeListFeature({ userName, knowledges }: Props) {
           <li>投稿済みのナレッジは 0 件です</li>
         </ul>
       )}
+      <script>
+        {raw(`
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get('deleted') === 'true') {
+          window.history.replaceState({}, '', '/');
+
+          alert('おきのどくですが ぼうけんのしょは きえてしまいました。');
+        }
+      `)}
+      </script>
     </Layout>
   );
 }

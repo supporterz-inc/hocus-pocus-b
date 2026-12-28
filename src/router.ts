@@ -97,5 +97,5 @@ router.post('/knowledges/:id/delete', async (ctx) => {
   if (!deleted) return ctx.notFound();
 
   // 一覧表示に戻る
-  return ctx.redirect('/', 303);
+  return ctx.redirect('/?deleted=true', 303);
 });
