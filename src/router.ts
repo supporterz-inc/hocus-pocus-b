@@ -25,10 +25,12 @@ router.get('/', (ctx) => {
   // MEMO: `ctx.get(keyof Variables)` によって、必要に応じて値を利用できる
   const userId = ctx.get('userId');
   const userName = ctx.get('userName');
+  const keyword = ctx.req.query('keyword') ?? '';
+
   console.log(`Signed-in : ${userName} (${userId})`);
 
   // MEMO: Controller は Context を直接受け取らず、必要な情報のみを引数に受け取る
-  return ctx.html(getAllKnowledgesController(userName, userId));
+  return ctx.html(getAllKnowledgesController(userName, userId, keyword));
 });
 
 router.get('/new', (ctx) => ctx.html(getNewKnowledgeController()));

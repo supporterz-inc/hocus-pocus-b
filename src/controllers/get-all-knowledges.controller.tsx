@@ -48,15 +48,23 @@ export function getGreeting(hour: number) {
   return { text: 'こんばんは', color: 'bg-gray-200' };
 }
 
-export async function getAllKnowledgesController(userName: string, userId: string) {
+function searchKnowledges(knowledges: Knowledge[], keyword: string) {
+  const searchWord = keyword.trim().toLowerCase();
+
+  return knowledges.filter((k) => (k.title ?? '').toLowerCase().includes(searchWord));
+}
+
+export async function getAllKnowledgesController(userName: string, userId: string, keyword: string = '') {
   const knowledges = await KnowledgeRepository.getAll();
   const count = knowledges.filter((k) => k.authorId === userId).length;
+  const filteredKnowledges = searchKnowledges(knowledges, keyword);
 
   return (
     <KnowledgeListFeature
       greeting={getGreeting(new Date().getHours())}
+      keyword={keyword}
       knowledge={getTodaysKnowledge(knowledges)}
-      knowledges={knowledges}
+      knowledges={filteredKnowledges}
       rank={getRank(count)}
       userName={userName}
     />
