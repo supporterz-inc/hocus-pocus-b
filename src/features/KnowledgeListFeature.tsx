@@ -19,11 +19,11 @@ export function KnowledgeListFeature({ userName, knowledges, knowledge, rank, gr
       <p class={`p-2xs ${greeting.color}`}>
         {greeting.text}{' '}
         <a class="text-blue-500 font-bold hover:underline" href="/profile">
+          {rank}
           {userName}
         </a>{' '}
         さん
       </p>
-      <p>称号：{rank}</p>
       <h2>
         本日の呪文：
         {knowledge ? (
