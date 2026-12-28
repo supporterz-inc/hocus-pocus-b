@@ -5,6 +5,7 @@ import { getEditKnowledgeController, updateKnowledgeController } from './control
 import { getAllKnowledgesController } from './controllers/get-all-knowledges.controller.js';
 import { getKnowledgeController } from './controllers/get-knowledge.controller.js';
 import { getNewKnowledgeController } from './controllers/get-new-knowledge.controller.js';
+import { getProfileController } from './controllers/get-profile-controller.js';
 
 export interface Variables {
   /**
@@ -98,4 +99,11 @@ router.post('/knowledges/:id/delete', async (ctx) => {
 
   // 一覧表示に戻る
   return ctx.redirect('/?deleted=true', 303);
+});
+
+router.get('/profile', async (ctx) => {
+  const userId = ctx.get('userId');
+  const userName = ctx.get('userName');
+
+  return ctx.html(await getProfileController(userId, userName));
 });

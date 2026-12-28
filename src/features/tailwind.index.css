@@ -45,3 +45,121 @@
   --border-radius-8:       8px;
   --border-radius-full: 9999px;
 }
+
+/* Markdown本文全体 */
+.knowledge-body {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* 見出し1 */
+.knowledge-body h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 24px 0 12px;
+  border-bottom: 2px solid #ccc;
+}
+
+/* 見出し2 */
+.knowledge-body h2 {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 20px 0 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+/* 見出し3 */
+.knowledge-body h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 16px 0 8px;
+}
+
+/* 段落 */
+.knowledge-body p {
+  margin: 12px 0;
+}
+
+/* 箇条書き */
+.knowledge-body ul {
+  list-style: disc;
+  padding-left: 24px;
+  margin: 12px 0;
+}
+
+/* 番号付きリスト */
+.knowledge-body ol {
+  list-style: decimal;
+  padding-left: 24px;
+  margin: 12px 0;
+}
+
+/* リンク */
+.knowledge-body a {
+  color: #3f5fbe;
+  text-decoration: underline;
+}
+
+/* 引用 */
+.knowledge-body blockquote {
+  border-left: 4px solid #aaa;
+  padding-left: 12px;
+  margin: 16px 0;
+  color: #606060;
+}
+
+/* インラインコード */
+.knowledge-body code {
+  background-color: #eeeeee;
+  color: #c7254e;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+/* コードブロック */
+.knowledge-body pre {
+  background-color: #1e1e1e;
+  color: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.knowledge-body pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* 水平線 */
+.knowledge-body hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 24px 0;
+}
+
+/* 画像
+.knowledge-body img {
+  max-width: 100%;
+  height: auto;
+} */
+
+/* 表 */
+.knowledge-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+}
+
+.knowledge-body th,
+.knowledge-body td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+.knowledge-body th {
+  background-color: #eeeeee;
+  font-weight: bold;
+}

@@ -22,6 +22,12 @@ async function getByKnowledgeId(id: string): Promise<Knowledge | undefined> {
   return knowledges.find((knowledge) => knowledge.knowledgeId === id);
 }
 
+async function getByAuthorId(id: string): Promise<Knowledge[]> {
+  const knowledges = await getAll();
+
+  return knowledges.filter((knowledge) => knowledge.authorId === id);
+}
+
 async function deleteByKnowledgeId(id: string): Promise<void> {
   await unlink(`./storage/${id}.json`);
 }
@@ -29,8 +35,7 @@ async function deleteByKnowledgeId(id: string): Promise<void> {
 export const KnowledgeRepository = {
   getByKnowledgeId,
 
-  // biome-ignore lint/suspicious/noExplicitAny: TODO: (学生向け) 実装する
-  getByAuthorId: (_: string): Promise<Knowledge[]> => undefined as any,
+  getByAuthorId,
 
   getAll,
 

@@ -17,7 +17,11 @@ export function KnowledgeListFeature({ userName, knowledges, knowledge, rank, gr
   return (
     <Layout title="ナレッジ一覧">
       <p class={`p-2xs ${greeting.color}`}>
-        {greeting.text} <span class="text-blue-500 font-bold">{userName}</span> さん
+        {greeting.text}{' '}
+        <a class="text-blue-500 font-bold hover:underline" href="/profile">
+          {userName}
+        </a>{' '}
+        さん
       </p>
       <p>称号：{rank}</p>
       <h2>
