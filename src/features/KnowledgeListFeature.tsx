@@ -5,16 +5,30 @@ import { Layout } from './Layout.js';
 interface Props {
   userName: string;
   knowledges: Knowledge[];
+  knowledge: Knowledge | undefined;
   rank: string;
 }
 
-export function KnowledgeListFeature({ userName, knowledges, rank }: Props) {
+export function KnowledgeListFeature({ userName, knowledges, knowledge, rank }: Props) {
   return (
     <Layout title="ナレッジ一覧">
       <p>
         こんにちは <span class="text-blue-500 font-bold">{userName}</span> さん
       </p>
       <p>称号：{rank}</p>
+      <h2>
+        本日の呪文：
+        {knowledge ? (
+          <a
+            class="text-blue-500 underline underline-offset-4"
+            href={`/knowledges/${encodeURIComponent(knowledge.knowledgeId)}`}
+          >
+            {knowledge.title?.trim() || '無題'}
+          </a>
+        ) : (
+          'まだ呪文がありません'
+        )}
+      </h2>
       <p>
         <a class="text-blue-500" href="/new">
           ナレッジを作成する
